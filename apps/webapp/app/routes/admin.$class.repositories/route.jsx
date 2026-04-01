@@ -267,7 +267,7 @@ const RepositoriesTable = ({ data, gitOrgLogin, page, pageSize, search, onDelete
       {search && (
         <div className="mb-4 pb-4 border-b border-gray-200 dark:border-gray-700">
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            {totalCount} repositor{totalCount !== 1 ? 'ies' : 'y'} found
+            {totalCount} repository{totalCount !== 1 ? 'ies' : 'y'} found
             <span className="ml-1">
               for &quot;
               <span className="font-medium text-gray-900 dark:text-gray-200">{search}</span>&quot;

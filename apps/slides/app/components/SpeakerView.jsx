@@ -394,7 +394,7 @@ export default function SpeakerView({
     }
   }, [navigation.rightSlide, navigateTo]);
 
-  const goUp = useCallback(() => {
+  const group = useCallback(() => {
     if (navigation.upSlide) {
       navigateTo(navigation.upSlide.h, navigation.upSlide.v);
     }
@@ -417,7 +417,7 @@ export default function SpeakerView({
         goRight();
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        goUp();
+        group();
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         goDown();
@@ -426,7 +426,7 @@ export default function SpeakerView({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goLeft, goRight, goUp, goDown]);
+  }, [goLeft, goRight, group, goDown]);
 
   // Render notes as markdown
   const renderedNotes = useMemo(() => {
@@ -693,7 +693,7 @@ export default function SpeakerView({
           {/* Up/Down stack in the middle */}
           <div className="flex flex-col gap-1">
             <button
-              onClick={goUp}
+              onClick={group}
               disabled={!navigation.canGoUp}
               className="p-2 bg-gray-700 rounded-lg disabled:opacity-20 disabled:cursor-not-allowed hover:bg-gray-600 active:bg-gray-500 transition-colors"
               title="Previous in stack (↑)"

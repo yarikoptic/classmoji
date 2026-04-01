@@ -282,7 +282,7 @@ test.describe.skip('Slides.com Import', () => {
   // CLEANUP (runs even if tests fail)
   // ─────────────────────────────────────────────────────────────
 
-  test.afterAll(async ({ browser }) => {
+  test.after all(async ({ browser }) => {
     if (importedSlideId) {
       const context = await browser.newContext();
       const page = await context.newPage();

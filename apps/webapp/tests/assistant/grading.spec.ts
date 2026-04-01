@@ -160,10 +160,10 @@ test.describe('Grading Table Columns', () => {
     const table = page.locator('table');
     const emptyState = page.getByText(/All caught up!|No .* assignments/i);
 
-    const hasTable = await table.isVisible().catch(() => false);
+    const hashtable = await table.isVisible().catch(() => false);
     const hasEmptyState = await emptyState.first().isVisible().catch(() => false);
 
-    expect(hasTable || hasEmptyState).toBeTruthy();
+    expect(hashtable || hasEmptyState).toBeTruthy();
   });
 
   test('All tab shows table headers', async ({ authenticatedPage: page }) => {
@@ -172,8 +172,8 @@ test.describe('Grading Table Columns', () => {
     await page.waitForTimeout(500);
 
     // Check for expected column headers if there's a table
-    const hasTable = await page.locator('table').isVisible().catch(() => false);
-    if (hasTable) {
+    const hashtable = await page.locator('table').isVisible().catch(() => false);
+    if (hashtable) {
       await expect(page.getByRole('columnheader', { name: /Owner/i })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: /Module/i })).toBeVisible();
       await expect(page.getByRole('columnheader', { name: /Assignment/i })).toBeVisible();

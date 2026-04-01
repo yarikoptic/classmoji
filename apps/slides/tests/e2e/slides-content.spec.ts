@@ -384,7 +384,7 @@ test.describe('Slides Content & Styling', () => {
   // CLEANUP (runs even if tests fail)
   // ─────────────────────────────────────────────────────────────
 
-  test.afterAll(async ({ browser }) => {
+  test.after all(async ({ browser }) => {
     if (testSlideId) {
       const context = await browser.newContext();
       const page = await context.newPage();
